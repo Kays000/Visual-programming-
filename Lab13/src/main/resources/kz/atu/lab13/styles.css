@@ -1,0 +1,78 @@
+/* Базовый стиль карточки игры */
+.game-card {
+    -fx-padding: 16;
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 12;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 8, 0, 0, 4);
+}
+
+/* Реакция на наведение курсора */
+.game-card:hover {
+    -fx-background-color: #273549;
+    -fx-border-color: #38bdf8;
+}
+
+/* Стиль для игры с низким рейтингом (< 5.0) */
+.game-card.low-rating {
+    -fx-background-color: #3b181e;
+    -fx-border-color: #ef4444;
+}
+
+.game-card.low-rating:hover {
+    -fx-background-color: #4c1d24;
+}
+
+/* Заголовок (Название игры) */
+.card-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+/* Подзаголовок (Платформа) и обычный текст */
+.card-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #94a3b8;
+    -fx-font-weight: bold;
+}
+
+.game-card .label {
+    -fx-text-fill: #e2e8f0;
+}
+
+/* Кнопки */
+.btn-details {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-details:hover { -fx-background-color: #1d4ed8; }
+
+.btn-fav {
+    -fx-background-color: #d97706;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-fav:hover { -fx-background-color: #b45309; }
+
+.btn-delete {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-delete:hover { -fx-background-color: #b91c1c; }
+
+/* Индикатор рейтинга */
+.progress-bar > .bar {
+    -fx-background-color: #22c55e;
+    -fx-background-radius: 4;
+}
+.game-card.low-rating .progress-bar > .bar {
+    -fx-background-color: #ef4444;
+}

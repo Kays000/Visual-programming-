@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<fx:root type="VBox" spacing="10"
+         xmlns="http://javafx.com"
+         xmlns:fx="http://javafx.com"
+         styleClass="game-card">
+    <children>
+        <Label fx:id="titleLabel" styleClass="card-title" text="Название игры"/>
+        <Label fx:id="platformLabel" styleClass="card-subtitle" text="Платформа"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="ratingLabel" text="Рейтинг: 0.0 / 10"/>
+            <ProgressBar fx:id="ratingBar" progress="0.0" prefWidth="140"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <Button text="Подробнее" onAction="#handleDetails" styleClass="btn-details"/>
+            <Button text="В избранное ★" onAction="#handleFavorite" styleClass="btn-fav"/>
+            <Button text="Удалить" onAction="#handleDelete" styleClass="btn-delete"/>
+        </HBox>
+    </children>
+</fx:root>
