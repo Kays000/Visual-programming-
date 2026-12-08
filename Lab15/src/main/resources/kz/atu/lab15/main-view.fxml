@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+            fx:controller="kz.atu.lab15.controller.MainController">
+    <top>
+        <VBox spacing="10" styleClass="header-box">
+            <padding><Insets top="15" right="15" bottom="10" left="15"/></padding>
+            <Label text="Каталог фильмов Жолдас Қайсар ИС 24-22" styleClass="title-label"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Поиск по названию или режиссёру..." HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="genreFilter" prefWidth="160"/>
+                <Button text="Сбросить" onAction="#onResetFilter"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="movieTable">
+            <columns>
+                <TableColumn fx:id="titleCol" text="Название" prefWidth="240"/>
+                <TableColumn fx:id="directorCol" text="Режиссёр" prefWidth="180"/>
+                <TableColumn fx:id="genreCol" text="Жанр" prefWidth="130"/>
+                <TableColumn fx:id="yearCol" text="Год" prefWidth="90"/>
+                <TableColumn fx:id="ratingCol" text="Рейтинг" prefWidth="90"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+            <BorderPane.margin><Insets left="15" right="15"/></BorderPane.margin>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="15" bottom="15" left="15"/></padding>
+            <Button text="+ Добавить" onAction="#onAdd" styleClass="primary-btn"/>
+            <Button text="Редактировать" onAction="#onEdit"/>
+            <Button text="Удалить" onAction="#onDelete" styleClass="danger-btn"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="Найдено фильмов: 0"/>
+        </HBox>
+    </bottom>
+</BorderPane>
